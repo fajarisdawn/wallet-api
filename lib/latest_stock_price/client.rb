@@ -1,24 +1,24 @@
 # lib/latest_stock_price/client.rb
-require 'net/http'
-require 'json'
+require "net/http"
+require "json"
 
 module LatestStockPrice
   class Client
-    BASE_URL = 'https://latest-stock-price.p.rapidapi.com'
+    BASE_URL = "https://latest-stock-price.p.rapidapi.com"
 
     def initialize
       @headers = {
-        'X-RapidAPI-Host' => 'latest-stock-price.p.rapidapi.com',
-        'X-RapidAPI-Key' => '7d46353097mshf02b53b21e163d6p184c5ajsnf84c46ffde5d'
+        "X-RapidAPI-Host" => "latest-stock-price.p.rapidapi.com",
+        "X-RapidAPI-Key" => "a2be8b96e6mshb1b42e9f68399adp10f969jsnc12ed2071c0a"
       }
     end
 
     def price_all
-      request('/any')
+      request("/any")
     end
 
     def equities
-      request('/equities')
+      request("/equities")
     end
 
     private

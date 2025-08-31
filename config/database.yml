@@ -2,20 +2,20 @@ default: &default
   adapter: postgresql
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  username: root  # Replace with your PostgreSQL username
-  password: V3lvetrevolver.  # Replace with your PostgreSQL password
+  username: sentosfajaradiwa  # Replace with your PostgreSQL username
+  password: 123123123.  # Replace with your PostgreSQL password
   host: localhost
 
 development:
   <<: *default
-  database: wallet_transaction_system_development
+  database: wallet_development
 
 test:
   <<: *default
-  database: wallet_transaction_system_test
+  database: wallet_test
 
 production:
   <<: *default
-  database: wallet_transaction_system_production
+  database: wallet_production
   username: root  # Replace with production username if different
-  password: <%= ENV['WALLET_TRANSACTION_SYSTEM_DATABASE_PASSWORD'] %>  # Secure your password with an environment variable
+  password: <%= ENV['WALLET_PASSWORD'] %>  # Secure your password with an environment variable

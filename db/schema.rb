@@ -10,27 +10,42 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2024_11_04_100153) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_31_142244) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
+  enable_extension "pg_catalog.plpgsql"
+
+  create_table "stock_assets", force: :cascade do |t|
+    t.bigint "wallet_id", null: false
+    t.bigint "wallet_transaction_id", null: false
+    t.string "stock_symbol"
+    t.decimal "buy_price"
+    t.decimal "sell_price"
+    t.decimal "equity"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["wallet_id"], name: "index_stock_assets_on_wallet_id"
+    t.index ["wallet_transaction_id"], name: "index_stock_assets_on_wallet_transaction_id"
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "username"
-    t.string "encrypted_password"
+    t.string "password_digest"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "password_digest"
+    t.string "token"
+    t.datetime "last_login_at"
+    t.datetime "last_logout_at"
   end
 
   create_table "wallet_transactions", force: :cascade do |t|
     t.bigint "wallet_id", null: false
     t.decimal "amount", null: false
+    t.string "transaction_type", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "source_wallet_id"
     t.integer "target_wallet_id"
     t.string "type"
-    t.string "transaction_type"
     t.index ["wallet_id"], name: "index_wallet_transactions_on_wallet_id"
   end
 
@@ -44,5 +59,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_11_04_100153) do
     t.index ["owner_type", "owner_id"], name: "index_wallets_on_owner"
   end
 
+  add_foreign_key "stock_assets", "wallet_transactions"
+  add_foreign_key "stock_assets", "wallets"
   add_foreign_key "wallet_transactions", "wallets"
 end
